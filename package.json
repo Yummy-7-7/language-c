@@ -1,0 +1,20 @@
+{
+  "name": "c-language-lab",
+  "version": "1.0.0",
+  "description": "C 语言在线练习网站：主题化知识体系、真实编译判题、AI 编程助手",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [
+    "c-language",
+    "online-judge",
+    "coding-practice",
+    "education"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  }
+}

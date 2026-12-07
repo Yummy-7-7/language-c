@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C 语言练习 · Liquid Glass</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="aurora">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <div class="app">
+    <!-- 顶部导航 -->
+    <header class="glass nav">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div class="brand-text">
+          <span class="brand-title">C 语言练习场</span>
+          <span class="brand-sub">Liquid Glass · 边练边学</span>
+        </div>
+      </div>
+      <div class="nav-stats">
+        <div class="stat-chip">
+          <span class="stat-num" id="stat-solved">0</span>
+          <span class="stat-label">已通过</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">总题数</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ 主页：主题 → 知识点 向下罗列 ============ -->
+    <div class="scroll-container" id="home-view">
+      <div class="hero glass">
+        <h1 class="hero-title">从零开始，掌握 C 语言</h1>
+        <p class="hero-sub">四大主题 · 十个知识点 · 每题配套基础 / 中档 / 进阶三档难度</p>
+      </div>
+      <div id="topic-list" class="topic-list"></div>
+    </div>
+
+    <!-- ============ 题目详情视图 ============ -->
+    <div class="scroll-container" id="detail-view" style="display:none;">
+      <div class="glass problem-card">
+        <div class="problem-head">
+          <button class="back-btn" id="back-btn">← 返回</button>
+          <div class="crumb" id="crumb"></div>
+          <span class="badge" id="p-difficulty"></span>
+        </div>
+        <h2 id="p-title" class="p-title"></h2>
+        <div class="problem-body">
+          <p class="desc" id="p-description"></p>
+          <div class="io-block">
+            <div class="io-col">
+              <h4>输入说明</h4>
+              <p id="p-input"></p>
+            </div>
+            <div class="io-col">
+              <h4>输出说明</h4>
+              <p id="p-output"></p>
+            </div>
+          </div>
+          <div class="samples" id="p-samples"></div>
+        </div>
+      </div>
+
+      <!-- 答题区 + AI 聊天 -->
+      <div class="workspace">
+        <!-- 代码编辑区 -->
+        <div class="glass editor-panel">
+          <div class="editor-head">
+            <div class="dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="editor-filename">main.c</span>
+            <span class="lang-badge">C</span>
+          </div>
+          <div class="editor-wrap">
+            <textarea id="code-editor" class="code-editor" spellcheck="false" wrap="off" autocorrect="off" autocapitalize="off" placeholder="在此编写你的 C 代码..."></textarea>
+            <pre id="code-highlight" class="code-highlight" aria-hidden="true"></pre>
+          </div>
+          <div class="editor-actions">
+            <button class="btn btn-submit" id="submit-btn">
+              <span class="btn-icon">✓</span> 确认提交
+            </button>
+            <button class="btn btn-ghost" id="reset-btn">重置代码</button>
+          </div>
+          <div class="result-box" id="result-box" style="display:none;"></div>
+        </div>
+
+        <!-- AI 聊天框 -->
+        <div class="glass ai-panel">
+          <div class="ai-head">
+            <div class="ai-avatar">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a2 2 0 0 1 2 2v1.1a8 8 0 0 1 5.5 4.2l1.3-.8a2 2 0 1 1 1.8 3l-1.2.8A8 8 0 0 1 22 15h.1a2 2 0 1 1-2 2h-.1a8 8 0 0 1-4.2 2.5l.8 1.3a2 2 0 1 1-3 1.8l-.8-1.3a8 8 0 0 1-5.6 0l-.8 1.3a2 2 0 1 1-3-1.8l.8-1.3A8 8 0 0 1 4 17h-.1a2 2 0 1 1-2-2H2a8 8 0 0 1 1.1-3.3l-1.2-.8a2 2 0 1 1 1.8-3l1.3.8A8 8 0 0 1 10 5.1V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <div class="ai-title">AI 编程助手</div>
+              <div class="ai-sub" id="ai-model-label">大模型在线</div>
+            </div>
+          </div>
+          <div class="ai-messages" id="ai-messages">
+            <div class="msg ai">
+              <div class="bubble">你好！我是你的 C 语言编程助手（大模型驱动）。提交代码后如果出错，我会自动帮你分析；你也可以直接提问。</div>
+            </div>
+          </div>
+          <div class="ai-input-row">
+            <input type="text" id="ai-input" class="ai-input" placeholder="向 AI 提问..." />
+            <button class="btn btn-send" id="ai-send-btn">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WorkBuddy 云服务 SDK（CDN 形式，用于大模型调用） -->
+  <script src="https://unpkg.com/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
